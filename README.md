@@ -35,6 +35,8 @@ It is genuinely messy — guest checkouts with no customer ID, cancellations and
 
 ## Pipeline
 
+![Pipeline lineage](dbt pipeline.webp)
+
 \```
 raw Excel (2 sheets)
         │
