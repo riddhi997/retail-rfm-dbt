@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    meta:
+      external_location: "read_xlsx('/Users/riddh1/Desktop/2026/Advanced SQL dbt/online_retail_II.xlsx', sheet='{name}', all_varchar=true)"
+    tables:
+      - name: "Year 2009-2010"
+      - name: "Year 2010-2011"

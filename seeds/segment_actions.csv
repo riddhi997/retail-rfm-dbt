@@ -1,0 +1,9 @@
+segment,priority,recommended_action
+At Risk,1,"Win back now - high-value regulars who have gone quiet. Personal outreach or a targeted offer."
+Needs Attention,2,"Re-engage before they churn - were steady, now lapsing. A reminder plus a reason to return."
+Promising / New,3,"Convert to a habit - recent but low frequency. A second-visit incentive while interest is fresh."
+Developing,4,"Nudge up the ladder - came twice and cooling. A well-timed incentive for a third visit."
+Loyal,5,"Nurture and grow spend. Upsell and cross-sell; move them toward Champion."
+Champions,6,"Protect and reward - already loyal and high-value, so retain cheaply without discounting. Offer recognition and referrals."
+One-Time (Recent),7,"Earn the second visit - recent first-timers. Follow up with a returning-customer offer."
+Lost / Dormant,8,"Low-cost reactivation only - large but long-gone and low-value. A cheap broad touch; do not overspend."

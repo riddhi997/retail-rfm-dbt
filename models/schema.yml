@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: stg_retail
+    description: "Cleaned table, drawing from raw sources retail data, years 2009-2010 and 2010-2011 "
+    columns:
+      - name: Invoice
+        description: "Unique identifier for purchase."
+      - name: StockCode
+        description: "Unique identifier for item."
+      - name: Description
+        description: "Item description."
+      - name: Quantity
+        description: "Quantity of item purchased."
+      - name: invoice_date
+        description: "Date purchased, converted to timestamp."
+      - name: price
+        description: "Quantity of item purchased."
+      - name: customer_id
+        description:  "Unique identifier for each customer."
+      - name: country
+        description: "Location."
+      - name: total_price
+        description: "Price times Quantity."
+  - name: rfm_base
+    description: "One row per customer with recency, frequency, and monetary values, aggregated from cleaned transactions."
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        tests:
+          - unique
+          - not_null
+      - name: recency
+        description: "Number of days between customer's last purchase and snapshot date."
+      - name: frequency
+        description: "Total number of visits with a purchase made."
+      - name: monetary
+        description: "Total spend per customer."
+  
+  - name: rfm_scored
+    description: "Scores calculated for each customer based on recency, frequency and total spend."
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        tests:
+          - unique
+          - not_null
+      - name: r_score
+        description: "Recency score 1-5. More days passed since last purchase=lower score."
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1,2,3,4,5]
+      - name: f_score
+        description: "Frequency score 1-5. More visits=higher score."
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1,2,3,4,5]
+      - name: m_score
+        description: "Monetary score 1-5. More money spent= higher score."
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1,2,3,4,5]
+
+  - name: rfm_segments
+    description: "Assigns segment names to each customer based on combinations of recency and frequency scores."
+    columns:
+      - name: segment
+        description: “Named customer segment based on recency and frequency scores.” 
+        tests:
+          - accepted_values: 
+              arguments:
+                values: ['Champions','Loyal','Promising / New','At Risk','Needs Attention','One-Time (Recent)','Lost / Dormant','Developing']
+  - name: segment_summary
+    description: "Final deliverable: each segment with its customer count, share of customers, total and share of monetary value, and a recommended action joined from the segment_actions seed."
